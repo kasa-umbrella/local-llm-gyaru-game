@@ -36,7 +36,7 @@ struct SceneBackgroundView: View {
     }
 }
 
-/// 立ち絵。アセット `<heroineID>_<emotion>` → `<heroineID>_normal` の順に探し、なければシルエットで代用する
+/// 立ち絵。アセット `<heroineID>_<emotion>` → `<heroineID>_<emotion.spriteFallback>` → `<heroineID>_normal` の順に探し、なければシルエットで代用する
 ///
 /// 全身絵の上側だけを表示枠の高さに合わせて拡大し、バストアップで見せる。はみ出した分は切り抜く
 struct HeroineSpriteView: View {
@@ -49,7 +49,9 @@ struct HeroineSpriteView: View {
     private static let spriteAspect: CGFloat = 2.0 / 3.0
 
     var body: some View {
-        if let image = AssetImage.named("\(heroine.id)_\(emotion.rawValue)") ?? AssetImage.named("\(heroine.id)_normal") {
+        if let image = AssetImage.named("\(heroine.id)_\(emotion.rawValue)")
+            ?? AssetImage.named("\(heroine.id)_\(emotion.spriteFallback.rawValue)")
+            ?? AssetImage.named("\(heroine.id)_normal") {
             GeometryReader { proxy in
                 let height = proxy.size.height / Self.visibleFraction
                 image

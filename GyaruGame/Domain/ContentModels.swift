@@ -9,6 +9,15 @@ nonisolated enum GameConstants {
 /// 表情。立ち絵の差分切り替えに使う（アセット名: `<heroineID>_<emotion>`）
 nonisolated enum Emotion: String, Codable, CaseIterable, Sendable {
     case normal, smile, shy, angry, sad, surprised
+
+    /// 専用の立ち絵がないときに代わりに出す表情。
+    /// sad（拗ね・困り）と surprised（慌て）は、微笑みの normal より眉の下がった照れ顔のほうが近い
+    var spriteFallback: Emotion {
+        switch self {
+        case .sad, .surprised: .shy
+        default: .normal
+        }
+    }
 }
 
 nonisolated struct Heroine: Codable, Identifiable, Hashable, Sendable {
